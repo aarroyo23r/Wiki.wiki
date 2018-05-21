@@ -23,8 +23,7 @@ Para facilitar su comprención el tutorial se dividirá en 5 partes:
 
 
 
-### Primera Parte: Vivado HLS.
-Se deben de crear los IP que se utilizarán como reconfiguraciones para el módulo con Vivado HLS, para esto:
+### Primera Parte: Creación de los IP que se utilizarán como reconfiguraciones (Vivado HLS).
 
 1.Utilice los archivos que se encuentran sobre la ruta:
 ```bash
@@ -37,10 +36,10 @@ Multi-FPGANeural/tutorial_codes/partial_reconfiguration/hls/
 vivado_hls run_hls_script.tcl
 ```
 
-este scrip creara unas carpetas con los IP del sumador y restador, las cuales en el siguiente paso se debe de incluir como repositorio en el proyecto de Vivado para que pueda reconocer nuestro nuevo IP 
+este scrip creara unas carpetas con los IP del sumador y restador, las cuales en el siguiente paso se deben de incluir como repositorio en el proyecto de Vivado para que pueda reconocer nuestro nuevo IP 
 
 
-### Segunda Parte: Vivado.
+### Segunda Parte:  (Vivado).
 Para crear nuestro proyecto inicial de Vivado:
 
 1. Elabore un proyecto nuevo y agregue la Zedboard como placa objetivo.
@@ -53,15 +52,19 @@ Multi-FPGANeural/tutorial_codes/partial_reconfiguration/viv/vivado.tcl
 ```tcl
 source vivado.tcl
 ```
-5. Se deberá haber creado el block design del proyecto, inicie el HDL-wrapper para el block design y ejecute la creación del bitstream del mismo. Finalmente exporte el hardware.
+5. Se deberá haber creado el block design del proyecto.
 
 ![Block design](https://github.com/cadriansalazarg/Multi-FPGANeural/raw/master/wikiimages/hls_accel.png)
+
 
 ## Notas
 
 * Verifique la conexión entre el AXI-DMA y el Zynq se realiza por el puerto HP.
 * Se incluye el AXI-Timer para realizar las mediciones de timing
 * Asegurese que el AXI-DMA se encuentra configurado de la siguiente manera: width of buffer length 23, memory map data width 32, stream data width 32, max burst size 256; scatter gather, micro dma y transferencias desalineadas deshabilitadas.
+
+
+6. Genere los productos de salida (Generate Output Products) y cree el HDL-wrapper para el block design
 
 
 ### Tercera Parte: Petalinux.
