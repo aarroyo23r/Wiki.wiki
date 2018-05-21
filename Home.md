@@ -3,8 +3,9 @@ El siguiente tutorial muestra los pasos a seguir para realizar una reconfiguraci
 
 
 ### Consideraciones.
-*El módulo HLS reconfigurable siempre posee las mismas entradas y salidas para acoplarse con el resto del proyecto, por lo que las reconfiguraciones que se vayan a aplicar tienen que adaptarse a estas.
-*Se debe crear un bitstream para realizar una configuración total de la FPGA (Boot) y otros parciales para las reconfiguraciones del módulo HLS 
+* El módulo HLS reconfigurable siempre posee las mismas entradas y salidas para acoplarse con el resto del proyecto, por lo que las reconfiguraciones que se vayan a aplicar tienen que adaptarse a estas.
+* Al realizar la reconfiguración el módulo HLS se debe de poner en alta impedancia o realizar un controlador que evite el procesamiento de datos erróneos mientras se termina la reconfiguración.
+* Se debe crear un bitstream para realizar una configuración total de la FPGA (Boot) y otros parciales para las reconfiguraciones del módulo HLS 
 
 ### Resumen.
 Para facilitar su comprención el tutorial se dividirá en 5 partes:
