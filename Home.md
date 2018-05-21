@@ -1,5 +1,23 @@
 ### Introducción.
-El siguiente tutorial muestra los pasos a seguir para comunicar Petalinux y un módulo HLS usando interconexión AXI Stream. El módulo HLS consiste en un sumador simple de dos arreglos de entrada. 
+El siguiente tutorial muestra los pasos a seguir para realizar una reconfiguración parcial de un módulo HLS utilizando Petalinux e interconexión AXI Stream. El módulo HLS inicialmente se configurará como un sumador simple de dos arreglos de entrada y se podrá reconfigurar mientras la FPGA se mantiene encendida en un restador o un sumador. 
+
+
+### Consideraciones.
+*El módulo HLS reconfigurable siempre posee las mismas entradas y salidas para acoplarse con el resto del proyecto, por lo que las reconfiguraciones que se vayan a aplicar tienen que adaptarse a estas.
+*Se debe crear un bitstream para realizar una configuración total de la FPGA (Boot) y otros parciales para las reconfiguraciones del módulo HLS 
+
+### Resumen.
+Para facilitar su comprención el tutorial se dividirá en 5 partes:
+
+1-Crear los IP que se utilizarán como reconfiguraciones para el módulo con Vivado HLS (tener en cuenta que todos los IP deben de tener las mismas entradas y salidas), en el caso de este tutorial se creara un IP de un sumador simple de dos arreglos de entrada y un restador.
+
+2-Construir el proyecto con Vivado, Generar un checkpoint de la lógica estática del mismo (lógica que no se reconfigurará) y realizar una partición reconfigurable para la lógica dinámica (Floorplan)
+
+3-Definición de las reconfiguraciones, enlazamiento de las lógicas (dinámica y estática)  y creación de los bitstreams parciales y total.
+
+4-Driver
+
+5-Petalinux
 
 ### Primera Parte: Vivado HLS.
 1.Para la creación del módulo HLS, utilice los archivos que se encuentran sobre la ruta:
