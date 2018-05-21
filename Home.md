@@ -3,6 +3,7 @@ El siguiente tutorial muestra los pasos a seguir para realizar una reconfiguraci
 
 
 ### Consideraciones.
+* Este tutorial requiere la licencia para Reconfiguración Parcial de Vivado
 * El módulo HLS reconfigurable siempre posee las mismas entradas y salidas para acoplarse con el resto del proyecto, por lo que las reconfiguraciones que se vayan a aplicar tienen que adaptarse a estas.
 * Al realizar la reconfiguración el módulo HLS se debe de poner en alta impedancia o realizar un controlador que evite el procesamiento de datos erróneos mientras se termina la reconfiguración.
 * Se debe crear un bitstream para realizar una configuración total de la FPGA (Boot) y otros parciales para las reconfiguraciones del módulo HLS 
@@ -12,7 +13,7 @@ Para facilitar su comprención el tutorial se dividirá en 5 partes:
 
 1-Crear los IP que se utilizarán como reconfiguraciones para el módulo con Vivado HLS (tener en cuenta que todos los IP deben de tener las mismas entradas y salidas), en el caso de este tutorial se creara un IP de un sumador simple de dos arreglos de entrada y un restador.
 
-2-Construir el proyecto con Vivado, Generar un checkpoint de la lógica estática del mismo (lógica que no se reconfigurará) y realizar una partición reconfigurable para la lógica dinámica (Floorplan)
+2-Construir el proyecto con Vivado, Generar un checkpoint de la lógica estática del mismo (lógica que no se reconfigurará) y realizar una partición reconfigurable para la lógica dinámica (Floorplaning)
 
 3-Definición de las reconfiguraciones, enlazamiento de las lógicas (dinámica y estática)  y creación de los bitstreams parciales y total.
 
@@ -20,24 +21,33 @@ Para facilitar su comprención el tutorial se dividirá en 5 partes:
 
 5-Petalinux
 
+
+
 ### Primera Parte: Vivado HLS.
-1.Para la creación del módulo HLS, utilice los archivos que se encuentran sobre la ruta:
+Se deben de crear los IP que se utilizarán como reconfiguraciones para el módulo con Vivado HLS, para esto:
+
+1.Utilice los archivos que se encuentran sobre la ruta:
 ```bash
-Multi-FPGANeural/tutorial_codes/dma_tutorial_2/hls/ 
+Multi-FPGANeural/tutorial_codes/partial_reconfiguration/hls/ 
 ```
-2.Para la creación del IP Core simplemente corra el script sobre la ruta anterior, llamado **run_hls_script.tcl**, este debe ser copiado en el directorio del proyecto, escribiendo en el shell:
+
+2.Corra el script sobre la ruta anterior, llamado **run_hls_script.tcl**, escribiendo en el shell:
 
 ```bash
 vivado_hls run_hls_script.tcl
 ```
 
+este scrip creara unas carpetas con los IP del sumador y restador, las cuales en el siguiente paso se debe de incluir como repositorio en el proyecto de Vivado para que pueda reconocer nuestro nuevo IP 
+
+
 ### Segunda Parte: Vivado.
+Para crear nuestro proyecto inicial de Vivado:
 
 1. Elabore un proyecto nuevo y agregue la Zedboard como placa objetivo.
-2. Ingrese el IP-HLS al repositorio de IPs de Vivado.
+2. Ingrese el IP-HLS del sumador (creado en el paso anterior) al repositorio de IPs de Vivado.
 3. Para facilitar la creación del block design, copie el script en el directorio de su proyecto de Vivado, el cual se encuentra en la ruta: 
 ```bash
-Multi-FPGANeural/tutorial_codes/dma_tutorial_2/viv/vivado.tcl 
+Multi-FPGANeural/tutorial_codes/partial_reconfiguration/viv/vivado.tcl 
 ```
 4. En la entrada de comandos de tcl de Vivado, ingrese:
 ```tcl
